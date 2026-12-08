@@ -63,7 +63,7 @@ if(DATAZOO_OAUTH2_HAS_PARENT)
         ${DATAZOO_OAUTH2_PURE_SOURCES}
         ${DATAZOO_OAUTH2_DUCKDB_SOURCES}
     )
-    target_include_directories(datazoo_oauth2 PUBLIC src/include)
+    target_include_directories(datazoo_oauth2 PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src/include>)
     target_compile_features(datazoo_oauth2 PUBLIC cxx_std_17)
 
     # DuckDB 1.5 / 2.0 from one source tree: the API-shape shims
